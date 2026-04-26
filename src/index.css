@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark text-white font-sans antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+/* Custom Scrollbar for a premium look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #121212; 
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #AA7A00; 
+}
+
+/* Base styles for smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out 3s infinite;
+  }
+  
+  .bg-moving {
+    animation: bg-move 20s linear infinite alternate;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.8), 0 0 10px rgba(212, 175, 55, 0.5) inset;
+    opacity: .95;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes bg-move {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+@keyframes mist-spread {
+  0% { 
+    transform: scale(0.5) translate(0, 0); 
+    opacity: 0; 
+    filter: blur(2px); 
+  }
+  20% { 
+    opacity: 0.6; 
+    filter: blur(5px); 
+    transform: scale(1) translate(-10px, 10px);
+  }
+  100% { 
+    transform: scale(4) translate(-40px, 40px); 
+    opacity: 0; 
+    filter: blur(12px); 
+  }
+}
+
+.spray-mist {
+  opacity: 0;
+}
+
+.group:hover .spray-mist {
+  animation: mist-spread 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.group:hover .spray-mist-delay-1 {
+  animation: mist-spread 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s forwards;
+}
+
+.group:hover .spray-mist-delay-2 {
+  animation: mist-spread 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
+}
+
